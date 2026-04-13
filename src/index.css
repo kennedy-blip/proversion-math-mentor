@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f0f4ff;
+  --color-brand-100: #dbe4ff;
+  --color-brand-200: #bac8ff;
+  --color-brand-300: #91a7ff;
+  --color-brand-400: #748ffc;
+  --color-brand-500: #5c7cfa;
+  --color-brand-600: #4c6ef5;
+  --color-brand-700: #4263eb;
+  --color-brand-800: #3b5bdb;
+  --color-brand-900: #364fc7;
+  --color-accent-400: #ffd43b;
+  --color-accent-500: #fab005;
+  --color-accent-600: #f59f00;
+  --color-dark-800: #1a1b2e;
+  --color-dark-900: #0f1021;
+  --color-dark-950: #08091a;
+  --color-surface-700: #2d2e4a;
+  --color-surface-800: #232440;
+  --color-surface-900: #1a1b32;
+  --font-handwritten: 'Caveat', cursive;
+  --font-mono-custom: 'JetBrains Mono', monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4c6ef5 #1a1b2e;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1b2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4c6ef5;
+  border-radius: 3px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #08091a;
+  color: #e2e8f0;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Safe area for mobile devices with notches */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+.katex { font-size: 1.1em; }
+.katex-display { margin: 0.5em 0; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(92, 124, 250, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(92, 124, 250, 0.6); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide-left {
+  animation: slideInLeft 0.4s ease-out forwards;
+}
+
+.animate-slide-right {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Shimmer loading effect */
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Glass panel */
+.glass-panel {
+  background: rgba(26, 27, 46, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(92, 124, 250, 0.15);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(92, 124, 250, 0.4);
+  box-shadow: 0 0 20px rgba(92, 124, 250, 0.1);
+}
+
+/* Handwritten text */
+.handwritten-text {
+  font-family: 'Caveat', cursive;
+  line-height: 1.6;
+}
+
+/* Calculator button */
+.calculator-btn {
+  transition: all 0.15s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.calculator-btn:active {
+  transform: scale(0.92);
+}
+
+/* Chat bubbles */
+.chat-bubble-user {
+  background: linear-gradient(135deg, #4c6ef5, #4263eb);
+  border-radius: 18px 18px 4px 18px;
+}
+
+.chat-bubble-ai {
+  background: linear-gradient(135deg, #2d2e4a, #232440);
+  border: 1px solid rgba(92, 124, 250, 0.2);
+  border-radius: 18px 18px 18px 4px;
+}
+
+/* Step card */
+.step-card {
+  border-left: 3px solid #4c6ef5;
+  background: rgba(76, 110, 245, 0.05);
+  transition: all 0.3s ease;
+}
+
+.step-card:hover {
+  background: rgba(76, 110, 245, 0.1);
+  border-left-color: #748ffc;
+}
+
+/* Premium gradient text */
+.premium-gradient {
+  background: linear-gradient(135deg, #4c6ef5 0%, #748ffc 50%, #ffd43b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Neon border */
+.neon-border {
+  box-shadow: 0 0 5px rgba(92, 124, 250, 0.3), inset 0 0 5px rgba(92, 124, 250, 0.1);
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 767px) {
+  .chat-bubble-user {
+    border-radius: 14px 14px 4px 14px;
+  }
+  .chat-bubble-ai {
+    border-radius: 14px 14px 14px 4px;
+  }
+
+  /* Prevent text selection on buttons */
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Better touch targets */
+  button, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Smooth scrolling */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Prevent zoom on input focus on iOS */
+@media screen and (max-width: 767px) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
+/* Dark mode scrollbar for mobile */
+@media (max-width: 767px) {
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+}
+
+/* Focus visible for accessibility */
+*:focus-visible {
+  outline: 2px solid #4c6ef5;
+  outline-offset: 2px;
+}
+
+/* Image Cropper Styles */
+.reactEasyCrop_Container {
+  touch-action: none !important;
+}
+
+.reactEasyCrop_Image {
+  will-change: transform;
+}
+
+/* Custom range input styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4c6ef5;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(76, 110, 245, 0.5);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4c6ef5;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 0 6px rgba(76, 110, 245, 0.5);
+}
+
+/* Cropper overlay hint animation */
+@keyframes hintPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.animate-hint-pulse {
+  animation: hintPulse 2s ease-in-out infinite;
+}
+
+/* Cropper crop area highlight */
+@keyframes cropBorderPulse {
+  0%, 100% { border-color: rgba(92, 124, 250, 0.5); }
+  50% { border-color: rgba(92, 124, 250, 0.9); }
+}
+
+/* Enhancement section styles */
+.enhancement-section {
+  transition: all 0.3s ease;
+}
+
+.enhancement-section:hover {
+  background: rgba(76, 110, 245, 0.08);
+}
+
+/* Graph canvas container */
+.graph-container {
+  touch-action: none;
+}
+
+.graph-container canvas {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Recommendation card hover */
+.rec-card {
+  transition: all 0.2s ease;
+}
+
+.rec-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(92, 124, 250, 0.15);
+}
+
+/* Practice problem button */
+.practice-btn {
+  transition: all 0.2s ease;
+}
+
+.practice-btn:hover {
+  transform: translateX(4px);
+}
+
+/* Print styles for handwritten solutions */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
